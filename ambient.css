@@ -1,0 +1,70 @@
+.ka-ambient {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: .91;
+  background: radial-gradient(ellipse closest-side, #081509b8, transparent 100%);
+}
+.ka-ambient .ka-atmosphere, .ka-ambient .ka-stage {
+  position: absolute;
+  inset: 0;
+}
+.ka-ambient .ka-atmosphere {
+  overflow: clip;
+  mask-image: radial-gradient(ellipse 50% 50%, black 68%, transparent 100%);
+}
+.ka-ambient .ka-atmosphere i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 22% 16%, #425a2d, #263b19 26%, #0c1c0b 63%, #081306 82%, #14230c);
+  box-shadow: inset 1cqw 1cqw 5cqw #bfd2ab0d, 3cqw 6cqw 10cqw #07140340;
+  animation: ka-tide 23s ease-in-out infinite alternate;
+}
+.ka-ambient .ka-atmosphere i:first-child { width: 76%; left: -21%; top: -8%; opacity: .62; }
+.ka-ambient .ka-atmosphere i:nth-child(2) { width: 49%; right: -6%; top: 23%; animation-delay: -19s; }
+.ka-ambient .ka-atmosphere i:last-child { width: 57%; left: 14%; bottom: -4%; opacity: .72; animation-delay: -9s; }
+@keyframes ka-tide {
+  from { transform: translate(-4%, 5%) scale(.96); }
+  to { transform: translate(4%, -5%) scale(1.04); }
+}
+.ka-ambient .ka-stage { perspective: 155cqw; perspective-origin: 48% 44%; }
+.ka-ambient .ka-entry, .ka-ambient .ka-pose, .ka-ambient .ka-drift {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.ka-ambient .ka-pose { transform: var(--pose); }
+.ka-ambient .ka-drift {
+  animation: ka-suspend var(--period) ease-in-out var(--phase) infinite;
+}
+@keyframes ka-suspend {
+  0%, 100% { transform: translate3d(-.8cqw,.9cqw,-1.5cqw) rotateX(-1deg) rotateY(.8deg) rotateZ(.6deg); }
+  33% { transform: translate3d(.4cqw,-1.3cqw,2cqw) rotateX(.6deg) rotateY(-1deg) rotateZ(-.5deg); }
+  68% { transform: translate3d(1cqw,.5cqw,-.4cqw) rotateX(1deg) rotateY(.5deg) rotateZ(.3deg); }
+}
+.ka-ambient .ka-drift > * {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(1cqw 2.3cqw 2.2cqw #050e0666);
+}
+.ka-ambient .ka-title {
+  position: absolute;
+  margin: 0;
+  text-align: center;
+  font: 700 7.6cqw/1.04 var(--font-heading);
+  letter-spacing: -.045em;
+  color: var(--lime);
+}
+.ka-ambient .ka-title span { display: block; }
+.ka-ambient .ka-still { width: 54%; position: absolute; left: 23%; top: 14%; }
+.ka-ambient:not(.ka-running) :is(.ka-atmosphere i, .ka-drift) { animation-play-state: paused; }
+@media (max-width: 680px) {
+  .ka-ambient { aspect-ratio: 1.08; }
+  .ka-ambient .ka-drift { animation-duration: 15s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ka-ambient :is(.ka-atmosphere i, .ka-drift) { animation: none; }
+}
